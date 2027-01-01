@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ IgnorableNamespaces="uap uap3 rescap">
+ <Identity Name="AetherSmoke.Bar.Dev" Publisher="CN=Aether Smoke Development" Version="0.31.0.0" ProcessorArchitecture="x64"/>
+ <Properties>
+  <DisplayName>Aether Bar</DisplayName>
+  <PublisherDisplayName>Aether Smoke</PublisherDisplayName>
+  <Logo>Assets\Logo50.png</Logo>
+ </Properties>
+ <Dependencies>
+  <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/>
+ </Dependencies>
+ <Resources><Resource Language="vi-VN"/></Resources>
+ <Applications>
+  <Application Id="Bar" Executable="Aether Bar.exe" EntryPoint="Windows.FullTrustApplication">
+   <uap:VisualElements DisplayName="Aether Bar" Description="Không gian làm việc và thông báo"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Logo150.png" Square44x44Logo="Assets\Logo44.png"/>
+  </Application>
+ </Applications>
+ <Capabilities>
+  <rescap:Capability Name="runFullTrust"/>
+  <uap3:Capability Name="userNotificationListener"/>
+ </Capabilities>
+</Package>

@@ -1,0 +1,17 @@
+namespace aether
+
+pub fn main() {
+    let lanes = [Spring { x: 0.0, v: 0.0 }; 1024]
+    let sum = 0.0f64
+    for i in 0..12000u64 {
+        for j in 0..1024u64 {
+            lanes[j] = tick(lanes[j], i + j)
+        }
+        for j in 0..1024u64 {
+            sum += lanes[j].x
+        }
+    }
+    provide { std.sys.SystemStdio } {
+        let _ = try std.sys.Stdio.write_out("$sum ${lanes[33].x} ${lanes[33].v}\n")
+    }
+}

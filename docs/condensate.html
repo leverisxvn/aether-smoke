@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aether Smoke · Khói ngưng tụ</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 "Segoe UI Variable","Segoe UI",sans-serif;color:#f0f0f0;background:#0b0b0b}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1280px,94vw);padding:clamp(18px,5vh,64px) 0 48px}
+h1{font:600 clamp(30px,5vw,54px)/1.1 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+h2{font-size:22px;font-weight:600;margin:44px 0 12px}
+p{margin:0;color:#b0b0b0;max-width:64ch}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin:26px 0 12px}
+button{background:transparent;padding:.5em 1.1em;border:1px solid #333;border-radius:26px;font:inherit;font-weight:600;color:#dcdcdc;cursor:pointer}
+button[aria-pressed=true]{color:#111;background:#f0f0f0;border-color:#f0f0f0}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+img{display:block;width:100%;height:auto;border-radius:14px}
+.compare{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden}
+.compare img{position:absolute;inset:0;border-radius:0}
+.compare .old{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.compare::after{content:"";position:absolute;inset:0 auto 0 var(--x,50%);width:2px;background:#fff9}
+input{width:100%;margin:14px 0 0;accent-color:#f0f0f0}
+.ends{display:flex;justify-content:space-between;color:#b0b0b0;font-size:14px}
+</style>
+<h1>Khói ngưng tụ</h1>
+<p><strong style="color:#f0f0f0">Khói không có màu. Ánh sáng đi qua nó mới có.</strong> Mọi thứ nằm trong một dải ở đáy, trên sương đá lạnh. Dock, viên thuốc và bảng là những khối đen của cùng một làn khói, và vệt sáng trên viền luôn đi về phía bàn tay. Chọn một cảnh để xem.</p>
+<nav aria-label="Cảnh">
+<button data-scene="suong" aria-pressed="true">Sương</button><button data-scene="tinh" aria-pressed="false">Tĩnh</button><button data-scene="than" aria-pressed="false">Than</button><button data-scene="rang" aria-pressed="false">Rạng</button><button data-scene="vuc" aria-pressed="false">Vực</button><button data-scene="dawn" aria-pressed="false">Bừng sáng</button><button data-scene="carried" aria-pressed="false">Kéo ánh sáng</button><button data-scene="tow" aria-pressed="false">Rẽ khói</button><button data-scene="change" aria-pressed="false">Đang đổi cảnh</button><button data-scene="start" aria-pressed="false">Start</button><button data-scene="tray" aria-pressed="false">Điều khiển</button><button data-scene="today" aria-pressed="false">Hôm nay</button><button data-scene="usage" aria-pressed="false">Hạn mức AI</button><button data-scene="files" aria-pressed="false">Tệp</button><button data-scene="vitals" aria-pressed="false">Hiệu năng</button><button data-scene="island" aria-pressed="false">Đảo thông báo</button><button data-scene="halo" aria-pressed="false">Vệt sáng theo tay</button>
+</nav>
+<img id="scene" width="1920" height="1200" src="../results/os1100/scene-suong.png" alt="Cảnh Sương">
+<h2>Bảy lớp</h2>
+<p>Mỗi tấm chỉ vẽ một lớp của cùng một khung hình. Lớp mờ được làm sáng lên và hạt bụi được phóng to để nhìn thấy khi đứng riêng.</p>
+<img style="margin-top:14px" width="1960" height="640" src="../results/os33/layers.png" alt="Bảy lớp xếp cạnh nhau: đèn, sợi, sương nặng, tia, tay, bụi băng, bảng">
+<h2>1.9 và 1.10</h2>
+<div class="compare" id="compare"><img src="../results/os1100/scene-suong.png" alt="Bản 1.10"><img class="old" src="../results/os190/scene-suong.png" alt="Bản 1.9"></div>
+<input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh hai bản">
+<div class="ends"><span>1.9</span><span>1.10</span></div>
+<script>
+const picture=document.getElementById('scene');
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{
+  for(const o of document.querySelectorAll('button'))o.setAttribute('aria-pressed',o===b);
+  picture.src='../results/os1100/scene-'+b.dataset.scene+'.png';picture.alt=b.textContent;
+};
+document.querySelector('input').oninput=e=>document.getElementById('compare').style.setProperty('--x',e.target.value+'%');
+</script>
+</html>

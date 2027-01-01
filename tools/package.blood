@@ -1,0 +1,8 @@
+Package {
+    name: "aether"
+    caps: []
+    ffi: Ffi {
+        symbols: ["aether_*", "field_*"]
+        windows: Link { libs: ["probe"] }
+    }
+}

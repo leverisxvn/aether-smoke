@@ -1,0 +1,25 @@
+namespace aether
+
+fn job(offset: u64) -> f64 {
+    let s = Spring { x: 0.0, v: 0.0 }
+    for i in 0..4096u64 {
+        s = tick(s, i + offset)
+    }
+    s.x
+}
+
+pub fn main() -> u8 {
+    provide { std.tasks.PoolTasks, std.sys.SystemStdio } {
+        let inputs: Vec<u64> = []
+        for i in 0..256u64 { inputs.push(i) }
+        let got = std.tasks.par_map<u64, f64>(inputs.view_of(), job)
+        if got.len() != inputs.len() { return 1u8 }
+        let sum = 0.0f64
+        for i in 0..256u64 {
+            if got[i] != job(i) { return 2u8 }
+            sum += got[i]
+        }
+        let _ = try std.sys.Stdio.write_out("256 $sum\n")
+        0u8
+    }
+}

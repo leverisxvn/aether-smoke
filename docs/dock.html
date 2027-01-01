@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aether Smoke · Ba kiểu dock</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 "Segoe UI Variable","Segoe UI",sans-serif;color:#eff4f9;background:#0c0e10}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1152px,94vw);padding:clamp(18px,4vh,56px) 0 40px}
+header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:12px 0 26px;flex-wrap:wrap}
+small{color:#a5bed0;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+h1{font:600 clamp(28px,4vw,42px)/1.17 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.04em;margin:8px 0}
+h2{font-size:23px;margin:0 0 5px;font-weight:600}
+p{margin:0;color:#adb6bf;max-width:61ch}
+nav{background:#1a1e22;gap:4px;padding:4px;border:1px solid #39424b;border-radius:30px}
+button{background:transparent;padding:.52em 1.25em;border:0;border-radius:26px;font:inherit;font-weight:600;color:#d9e2ec;cursor:pointer}
+button[aria-pressed=true]{color:#101920;background:#d2e3f0}
+button:focus-visible,a:focus-visible{outline:3px solid #6dbbff;outline-offset:4px}
+section{border-top:1px solid #252b31;padding:13px 0}
+section div{flex:1}
+section p{font-size:15px}
+a{color:#c3d3e6;text-underline-offset:4px}
+section a{width:min(856px,76%);display:block}
+img{display:block;width:100%;height:auto;border-radius:12px}
+footer{border-top:1px solid #252b31;padding:22px 0;color:#a6b4c1;font-size:14px}
+kbd{border:1px solid #37404a;background:#20262d;color:#eaf2fa;border-radius:5px;padding:1px 6px}
+@media(max-width:800px){section{display:block}section a{width:100%;margin-top:10px}section p{max-width:none}}
+</style>
+<header>
+<div><small>Aether Smoke &nbsp; / &nbsp; 0.30</small>
+<h1>Ba kiểu dock</h1>
+<p>Chọn trạng thái để so sánh. Bấm vào một hình để xem toàn màn hình.</p></div>
+<nav aria-label="Trạng thái của dock"><button data-mode="rest" aria-pressed="true">Khi nghỉ</button><button data-mode="touch" aria-pressed="false">Rê vào Paint</button></nav>
+</header>
+<main>
+<section data-theme="native"><div><h2>Gốc</h2><p>Logo trên máy, giữ nguyên màu và đường nét.</p></div><a href="../results/os30/native-rest.png"><img width="856" height="164" src="../results/os30/native-rest-dock.png" alt="Dock Gốc"></a></section>
+<section data-theme="volume"><div><h2>Khối</h2><p>Ô bo cong, viền sáng và bóng đổ bên dưới từng logo.</p></div><a href="../results/os30/volume-rest.png"><img width="856" height="164" src="../results/os30/volume-rest-dock.png" alt="Dock Khối"></a></section>
+<section data-theme="silver"><div><h2>Khói bạc</h2><p>Màu hiện dần ở tâm vùng tương tác rồi nhạt đi khi rời chuột.</p></div><a href="../results/os30/silver-rest.png"><img width="856" height="164" src="../results/os30/silver-rest-dock.png" alt="Dock Khói bạc"></a></section>
+</main>
+<footer>Ảnh mẫu do Aether xuất ở 1920 × 1200, tỷ lệ 125%. Trên Aether Desktop, dùng <kbd>F8</kbd> để đổi kiểu và <kbd>F7</kbd> để chỉ hiện dock. &nbsp; <a href="39-dock.md">Hướng dẫn</a></footer>
+<script>
+const buttons=document.querySelectorAll('nav button')
+for(const button of buttons)button.onclick=()=>{
+  const mode=button.dataset.mode
+  for(const other of buttons)other.setAttribute('aria-pressed', String(other===button))
+  for(const row of document.querySelectorAll('section')){
+    const base='../results/os30/'+row.dataset.theme+'-'+mode
+    row.querySelector('a').href=base+'.png'
+    row.querySelector('img').src=base+'-dock.png'
+  }
+}
+</script>
+</html>

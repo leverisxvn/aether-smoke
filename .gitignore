@@ -1,0 +1,13 @@
+/target/
+/.research/
+*.pdb
+__pycache__/
+/aether-error.log
+**/.blood/
+**/.blood-cache/
+/out/
+/presets.txt
+/dist/
+/.cargo/
+# Only the pictures that the documents show, added by hand
+/results/*

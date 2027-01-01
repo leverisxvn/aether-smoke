@@ -1,0 +1,5 @@
+Package {
+    name: "aether"
+    caps: [.Stdio]
+    ffi: Ffi { symbols: ["aether_*"] }
+}

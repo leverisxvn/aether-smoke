@@ -1,0 +1,35 @@
+namespace aether
+
+@repr(C)
+@derive(Copy)
+pub struct Spring { x: f64, v: f64 }
+
+fn target(i: u64) -> f64 {
+    let k = i % 480u64
+    if k < 120 { k.to_f64() / 120.0f64 }
+    else if k < 180 { (180u64 - k).to_f64() / 60.0f64 }
+    else if k < 300 { ((k / 6u64) % 2u64).to_f64() }
+    else if k < 396 { 0.85f64 }
+    else { 0.0f64 }
+}
+
+@export("aether_step_v1")
+pub fn tick(move s: Spring, i: u64) -> Spring {
+    let a = s
+    let t = target(i)
+    let dt = 1.0f64 / 240.0f64
+    for _ in 0..2u64 {
+        a.v += ((t - a.x) * 24.0f64 * 24.0f64 - a.v * (2.0f64 * 0.86f64 * 24.0f64)) * dt
+        a.x += a.v * dt
+    }
+    a
+}
+
+
+@export("aether_batch_v1")
+pub fn batch(mut states: [Spring], i: u64) -> u64 {
+    for j in 0..states.len() {
+        states[j] = tick(states[j], i + j)
+    }
+    states.len()
+}

@@ -1,0 +1,26 @@
+title: Aether Smoke Desktop
+actions:
+  - !run:
+    option: adaptive
+    args: '--adaptive'
+    exe: 'AetherSetup.exe'
+    exeDir: true
+    runas: currentUser
+    wait: true
+    handleExitCodes: {'!0': halt}
+  - !run:
+    option: eco
+    args: '--eco'
+    exe: 'AetherSetup.exe'
+    exeDir: true
+    runas: currentUser
+    wait: true
+    handleExitCodes: {'!0': halt}
+  - !run:
+    option: still
+    args: '--still'
+    exe: 'AetherSetup.exe'
+    exeDir: true
+    runas: currentUser
+    wait: true
+    handleExitCodes: {'!0': halt}

@@ -1,0 +1,9 @@
+{
+ "manifest_version":3,"version":"1.10.0","name":"Aether · Sessions",
+ "description":"Lưu cửa sổ và nhóm tab của profile này vào bàn đã chọn.",
+ "key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuoCuuJQhukt+xEcVsDhsi8sHq54rENVicX8tkDOHfVBqTeT+RsF4cjd8ztNcIhqrRIc0qHis6HJ9EnIO7g5lpFqIxAQp7LnO+TtRCU/os44RA0+N3o+jeMvQyimXyarCLNzOmMXRXK1/8wgkbwFvQrhQeZ78B35Mx+JyLucqnuN1V9j3L+G4oOVt7JFneVm+KEMpzTZ8WDHyBKUQ9gbGiV+yJ1XS5hplPT5oUgiuni/2MZumZ18M/Y7OZw6IAVYeIrwkTRAPbDrsXp8xJ/WJnY7IjgCdnAJ6WSzegSLc2yNvpKO/Z9AXV+OhSSyVURVtKmQfz22tvqy0eZ4Gse/FtQIDAQAB",
+ "permissions":["tabs","tabGroups","storage","nativeMessaging","clipboardWrite"],
+ "incognito":"not_allowed",
+ "background":{"service_worker":"sessions.js"},
+ "action":{"default_popup":"tabs.html"}
+}

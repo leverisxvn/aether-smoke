@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether Smoke · So sánh hiển thị</title>
+<style>
+:root { color-scheme: dark; --text:#f3f5f6; --quiet:#b6c1cb; --edge:#30353b; --fog:#c2dbee; }
+*{box-sizing:border-box}
+body { margin:auto; max-width:1832px; background:#0c0e11; color:var(--text); font:15px/1.5 "Segoe UI Variable","Segoe UI",sans-serif; padding:clamp(16px,3.4vw,52px); }
+header, nav, footer, .choices{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+header {justify-content:space-between; margin:0 0 18px}
+h1 {font-weight:550;font-size:clamp(21px,2.1vw,32px);letter-spacing:-.025em;margin:0}
+small,footer,output{color:var(--quiet);font-size:14px}
+small{font-size:13px;letter-spacing:.08em}
+nav{justify-content:space-between; margin:0 0 14px}
+.choices{gap:3px;padding:3px; border-radius:20px;background:#171b1f}
+button{font:inherit;font-size:14px;font-weight:550;color:var(--quiet);border:0;padding:7px 16px;background:transparent;cursor:pointer;border-radius:18px}
+button:hover{background:#252c33;color:white}
+button:focus-visible, input:focus-visible{outline:2px solid #a9ceeb;outline-offset:3px}
+button[aria-pressed=true]{color:#14202a;background:var(--fog)}
+#fit{border:1px solid var(--edge)}
+#pane{max-height:76vh;overflow:auto;background:#08090b;border:1px solid #343a41;border-radius:16px}
+figure{width:100%;position:relative;margin:0 auto;--cut:50%;user-select:none}
+img{display:block;width:100%;pointer-events:none}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divide{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:var(--fog);cursor:ew-resize;touch-action:none;transform:translateX(-1px);box-shadow:0 0 3px #091321}
+#divide:after{content:"‹   ›";position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);background:#192128;color:white;border:1px solid #c2dbee;box-shadow:0 6px 28px #0008;width:44px;height:44px;border-radius:50%;font:600 23px/40px "Segoe UI",sans-serif;white-space:pre;text-align:center}
+#split{display:flex;gap:14px;align-items:center; margin:14px 0}
+input{flex:1;min-width:54px;cursor:pointer;accent-color:var(--fog)}
+#split button{border:1px solid var(--edge)}
+footer{justify-content:space-between; margin-top:14px; align-items:baseline}
+p{margin:0}
+[hidden]{display:none!important}
+@media(max-width:640px){body{padding:12px}button{padding:7px 10px}#split{gap:4px}#pane{max-height:70vh}#divide:after{width:32px;height:32px;font-size:18px;line-height:29px}footer,output{font-size:13px}}
+</style>
+<header>
+ <div><small>AETHER SMOKE　/　0.29.0</small><h1>Không gian trên màn hình</h1></div>
+ <output id="meter" aria-live="polite"></output>
+</header>
+<nav aria-label="Chọn cảnh">
+ <div class="choices">
+  <button data-file="suong" aria-pressed="true">Desktop</button>
+  <button data-file="start" aria-pressed="false">Start</button>
+  <button data-file="tray" aria-pressed="false">Khay</button>
+  <button data-file="dock-only" aria-pressed="false">Chỉ dock · F7</button>
+  <button data-file="native" aria-pressed="false">1920 × 1200</button>
+ </div>
+ <button id="fit" aria-pressed="false">Xem 1∶1</button>
+</nav>
+<div id="pane">
+ <figure>
+  <img id="now" alt="Giao diện sau khi thu gọn" src="../results/os29/suong.png">
+  <img id="old" alt="Giao diện trước khi thu gọn" src="../results/os29/prior/suong.png">
+  <div id="divide" aria-hidden="true"></div>
+ </figure>
+</div>
+<div id="split">
+ <button id="before">Trước</button>
+ <input aria-label="Tỷ lệ ảnh trước khi thu gọn" type="range" value="50" min="0" max="100">
+ <button id="after">Sau</button>
+</div>
+<footer><p id="note"></p><p>Khung hình xuất từ Aether với dữ liệu mẫu.</p></footer>
+<script>
+const $=s=>document.querySelector(s);
+const scene=$('figure'), pane=$('#pane'), now=$('#now'), old=$('#old'), divider=$('#divide'), slider=$('input'), fit=$('#fit');
+let natural=false;
+function scale(){
+ if(!now.naturalWidth)return;
+ const px=now.naturalWidth/window.devicePixelRatio;
+ const height=Math.max(150,Math.min(window.innerHeight*.75,window.innerHeight-pane.getBoundingClientRect().top-134-window.scrollY));
+ const width=natural?px:Math.min(px,pane.clientWidth,height*now.naturalWidth/now.naturalHeight);
+ scene.style.width=width+'px';
+ $('#meter').textContent=now.naturalWidth+' × '+now.naturalHeight+' px　·　'+Math.round(width/px*100)+'%';
+}
+function compare(n){
+ slider.value=String(Math.max(0,Math.min(100,n)));
+ scene.style.setProperty('--cut',slider.value+'%');
+ divider.hidden=['0','100'].includes(slider.value);
+}
+slider.oninput=()=>compare(slider.value);
+$('#before').onclick=()=>compare(100);
+$('#after').onclick=()=>compare(0);
+divider.onpointerdown=e=>divider.setPointerCapture(e.pointerId);
+divider.onpointermove=e=>{
+ if(!divider.hasPointerCapture(e.pointerId))return;
+ const frame=scene.getBoundingClientRect();
+ compare(Math.max(1,Math.min(99,100*(e.clientX-frame.x)/frame.width)));
+};
+fit.onclick=()=>{
+ natural=!natural;
+ fit.setAttribute('aria-pressed',natural);
+ fit.textContent=natural?'Vừa khung':'Xem 1∶1';
+ scale();
+};
+function choose(button){
+ const key=button.dataset.file;
+ const pair=['suong','start','tray'].includes(key);
+ document.querySelectorAll('[data-file]').forEach(b=>b.setAttribute('aria-pressed',b===button));
+ $('#split').hidden=!pair;
+ old.hidden=!pair;
+ if(pair)old.src='../results/os29/prior/'+key+'.png';
+ now.src='../results/os29/'+key+'.png';
+ compare(pair?50:0);
+ pane.scrollTo(0,0);
+ $('#note').textContent=key==='native'?'Ở tỷ lệ Windows 125%, khung bao dock chiếm 2,04% diện tích màn hình.':key==='dock-only'?'Nhấn F7 khi Desktop có tiêu điểm để ẩn hoặc hiện lại các cụm phía trên.':key==='suong'?'Kéo vạch để đối chiếu. Dock thu từ 796 × 74 xuống 588 × 51 px.':'Kéo vạch để so chữ, góc bo và biểu tượng. Chọn 1∶1 để xem chi tiết.';
+}
+document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>choose(b));
+now.onload=scale;
+new ResizeObserver(scale).observe(pane);
+window.addEventListener('resize',scale);
+choose($('[data-file]'));
+</script>
+</html>

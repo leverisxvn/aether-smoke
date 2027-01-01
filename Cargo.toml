@@ -1,0 +1,47 @@
+[package]
+name = "aether-lab"
+version = "1.10.0"
+edition = "2024"
+default-run = "aether-lab"
+
+[features]
+sessions = []
+cold-fixture = ["sessions"]
+
+[[bin]]
+name = "aether-bridge"
+path = "src/bin/aether-bridge.rs"
+required-features = ["sessions"]
+
+[[bin]]
+name = "aether-app"
+path = "src/bin/aether-app.rs"
+
+[dependencies]
+anyhow = "1"
+png = "0.18"
+windows = {version = "=0.54.0", features = [
+"implement","Win32_System_Variant","Win32_Globalization","Win32_UI_Shell_PropertiesSystem","Foundation_Collections", "ApplicationModel","UI_Notifications_Management", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_Storage_Packaging_Appx", "Win32_System_WinRT","Win32_System_Time",
+"Foundation", "Media_Control","Win32_Media_Audio_Endpoints","Win32_System_DataExchange","Win32_System_Memory","Win32_System_SystemInformation","Win32_UI_Shell_Common","Win32_System_Ole","Win32_UI_Accessibility","Foundation_Numerics", "Win32_Foundation", "Win32_System_LibraryLoader",
+"Win32_System_Power","Win32_System_StationsAndDesktops","Win32_System_Threading", "Win32_Security", "Win32_System_ProcessStatus", "Win32_System_Com",
+"Win32_Graphics_DirectComposition", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D_Fxc","Win32_Graphics_Direct3D11",
+"Win32_Graphics_Dxgi_Common",
+"Win32_Graphics_Imaging","Win32_Devices_Display", "Win32_Graphics_Dwm","Win32_Storage_Xps","Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse","Win32_UI_Input_Pointer","Networking_Connectivity","Devices_Radios","Win32_UI_Controls",
+"Win32_System_Registry","Win32_System_Services","Win32_System_Performance","Win32_NetworkManagement_WiFi","Win32_NetworkManagement_Ndis","Win32_NetworkManagement_IpHelper","Devices_Enumeration","Devices_Bluetooth","Win32_System_IO","Win32_Media_KernelStreaming","Win32_System_Shutdown","Win32_System_SystemServices","Win32_System_Com_StructuredStorage",
+"Win32_Graphics_Direct2D","Win32_Graphics_Direct2D_Common","Win32_Graphics_DirectWrite","Media","Win32_Media_MediaFoundation","Win32_Media_Audio","Win32_UI_Input_Ime","Win32_UI_Controls_Dialogs",
+"Wdk_System_SystemInformation","Win32_System_WinRT_Pdf","Win32_System_WinRT_Direct3D11","Win32_System_WinRT_Graphics_Capture","Graphics_Capture","Graphics_DirectX","Graphics_DirectX_Direct3D11","Data_Pdf","Storage_Streams"
+]}
+rayon = "1.11"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+crc32fast = "1.5"
+flate2 = "1.1"
+memchr = "2.8"
+
+
+[dev-dependencies]
+windows = { version = "=0.54.0", features = ["Data_Xml_Dom","Win32_System_Com_StructuredStorage"] }
+
+[build-dependencies]
+windows = {version = "=0.54.0", features = ["Win32_Graphics_Direct3D_Fxc"]}
+

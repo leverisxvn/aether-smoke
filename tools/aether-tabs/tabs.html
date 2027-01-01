@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>Aether · Phiên làm việc</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#16171a}
+body{margin:0;width:392px;min-height:360px;padding:22px;color:#faf9f6;
+background:radial-gradient(ellipse 85% 58% at 4% 0%,#53575d,transparent),linear-gradient(148deg,#282a2f,#131416 88%);font:14px "Segoe UI",sans-serif}
+header,label,section{display:flex;align-items:center;gap:9px}header{justify-content:space-between}
+h1{margin:0;font-size:22px;letter-spacing:-.65px;font-weight:650}
+#summary{font-size:13px;margin:5px 0 19px;color:#d5d7d8}
+#status{border:1px solid #ffffff21;background:#ffffff09;border-radius:14px;padding:11px 13px;margin:15px 0;color:#efefef;font-weight:500}
+section{margin:9px 0}select,input[type=text]{padding:10px 12px;min-width:0;width:50%;border-radius:12px;background:#11131677;color:inherit;font:inherit;border:1px solid #ffffff2e}
+option{background:#242529}
+button{font:600 13px "Segoe UI",sans-serif;color:inherit;background:#ffffff0d;border:1px solid #ffffff24;border-radius:30px;padding:9px 12px;cursor:pointer;flex:1;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}button:enabled:hover{background:#ffffff25}
+#bind,#copy{background:linear-gradient(#fff,#d6d7d8);color:#191b20;box-shadow:0 3px 10px #0003}#bind:hover,#copy:enabled:hover{background:white}#copy{width:100%}
+#unbind{background:transparent;border:none;color:#d2d2d2;font-weight:400;padding:5px}
+p,small{font-size:12px;color:#c3c6ca;line-height:1.55}p{margin:9px 0 16px}
+details{border-top:1px solid #ffffff1f;padding-top:13px;margin-top:16px}summary{cursor:pointer;font-weight:600}
+main{max-height:122px;overflow:auto}label{padding:7px;border-radius:12px}label:hover{background:#ffffff12}
+span,small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}input{accent-color:#eee}
+#all{flex:none;padding:6px 12px;margin:8px 0}
+</style>
+<header><h1>Phiên làm việc</h1>
+<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#eeeff0" stroke-linecap="round"><path d="M7 31C32 17 0 18 15 4M10 31C35 17 3 18 18 4M13 31C38 17 6 18 21 4M16 31C41 17 9 18 24 4M19 31C44 17 12 18 27 4"/></svg></header>
+<div id="summary"></div>
+<section><select id="desk" aria-label="Bàn"><option value="1">Bàn 1</option><option value="2">Bàn 2</option><option value="3">Bàn 3</option></select><input id="profile" type="text" aria-label="Thư mục profile" placeholder="Default / Profile 1"></section>
+<p>Nhập tên thư mục cuối trong Profile Path tại chrome://version hoặc edge://version. <span id="policy">Tự lưu các tab web của cửa sổ thường.</span></p>
+<section><button id="bind">Liên kết và lưu</button><button id="restore">Mở lại phiên</button></section>
+<p id="status" role="status"></p>
+<section><button id="save">Lưu hiện tại</button><button id="previous">Bản trước</button><button id="unbind">Gỡ và xóa</button></section>
+<details><summary>Chép riêng từng tab</summary><header><small>Cửa sổ hiện tại</small><button id="all">Chọn tất cả</button></header>
+<main></main><button id="copy" disabled>Sao chép</button><p>Trong Bar, nhấn Ctrl H, Ctrl V rồi Ctrl 1–3 để gắn vào bàn đã lưu.</p></details>
+<script src="tabs.js"></script><script src="sessions.js"></script><script src="popup.js"></script></html>

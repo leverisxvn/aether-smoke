@@ -1,0 +1,24 @@
+namespace aether
+
+extern service Field {
+    fn init() -> u64 = "field_init"
+    fn input(i: u64) = "field_input"
+    fn draw(i: u64, x: f64, y: f64, z: f64) = "field_draw"
+    fn finish() = "field_finish"
+}
+
+pub fn main() {
+    let states = [Spring { x: 0.0, v: 0.0 }; 1024]
+    provide { Field } {
+        let n = Field.init()
+        for i in 0..n {
+            Field.input(i)
+            for j in 0..1024u64 {
+                states[j] = tick(states[j], i + j)
+            }
+            Field.draw(i, states[0].x, states[53].x, states[120].x)
+        }
+        Field.finish()
+    }
+}
+
